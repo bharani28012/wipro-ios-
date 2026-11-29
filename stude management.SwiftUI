@@ -1,0 +1,59 @@
+import SwiftUI
+struct ContentView:View{
+    @State var email=""
+    @State var password =""
+    @State var name=""
+    @State var department=""
+    @State var cgpa=""
+    var body:some View{
+        NavigationStack{
+            VStack{
+                Text("LOGIN DETAILS")
+                .bold()
+                    HStack{
+                        Text("Email:")
+                        TextField("Enter email",text:$email)
+                    }
+                    HStack{
+                        Text("Password:")
+                        SecureField("Enter email",text:$password)
+                    }
+                    NavigationLink("Login"){
+                        VStack{
+                            Text("-------------------------------")
+                            Text("STUDENT MANAGEMENT")
+                            Text("-------------------------------")
+                            Text("WELCOME\($email)!")
+                            NavigationLink("STUDENT DETAILS"){
+                                VStack{
+                                    HStack{
+                                        Text("NAME :")
+                                        TextField("Enter name",text:($name))
+                                    }
+                                    HStack{
+                                        Text("DEPARTMENT :")
+                                        TextField("Enter Department",text:($department))
+                                    } 
+                                    Text("CGPA :",text:($cgpa))
+                                    
+
+                                }
+
+                            }
+                            .frame(width:180,height:40)
+                            .background(Color.blue)
+                            .foregroundColor(.black)
+                            .cornerRadius(20)
+                        }
+
+                    }
+                     .frame(width:90,height:40)
+                     .background(Color.blue)
+                     .foregroundColor(.black)
+                     .cornerRadius(20)
+            }
+
+
+        }
+    }
+}
