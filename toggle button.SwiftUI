@@ -1,0 +1,16 @@
+import SwiftUI
+struct ContentView:View{
+          @State var isOn=false
+    var body:some View{
+        VStack{
+            Toggle("Notification",text:$isOn)
+            if isOn{
+                Text("notification is enabled")
+                .foregroundColor(.red)
+            }else{
+                Text("notifiaction is disabled")
+                .foregroundColor(.blue)
+            }
+        }
+    }
+}
