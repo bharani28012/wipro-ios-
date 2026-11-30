@@ -1,0 +1,26 @@
+import SwiftUI
+
+struct ContentView: View {
+
+    @State var progress = 0.0
+
+    var body: some View {
+
+        VStack(spacing: 20) {
+
+            Text("DOWNLOAD STATUS")
+                .font(.title)
+                .bold()
+
+            ProgressView(value: progress)
+                .padding()
+
+            Text("Progress: \(Int(progress * 10))%")
+
+            Button("Download") {
+                progress = 01+progress
+            }
+        }
+        .padding()
+    }
+}
