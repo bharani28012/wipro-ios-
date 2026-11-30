@@ -1,0 +1,34 @@
+import SwiftUI
+struct ContentView:View{
+    @State var wifi =false
+    @State var mode=false
+    @State var notification=false
+    var body:some View{
+        NavigationStack{
+        VStack{
+            Text("MOBILE SETTINGS")
+            .bold()
+            Toggle("WIFI",isOn:$wifi)
+            if wifi{
+                Text("wifi is on")
+                .alert("WIFI ON",isPresented:$wifi)
+            }
+            Toggle("DARK MODE",isOn:$mode)
+            if mode{
+            NavigationLink("Dark mode"){
+                Text("Dark Mode")
+                .frame(width:500,height:2000)
+                 .background(Color.grey)
+
+            }
+            }
+            Toggle("NOTIFICATION",isOn:$notification)
+            if notification{
+                Text("silent mode on")
+                .alert("silent mode on",isPresented:$notification)
+            }
+        }
+        }
+    
+    }
+}
