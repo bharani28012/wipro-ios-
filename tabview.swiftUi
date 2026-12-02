@@ -1,0 +1,33 @@
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+
+        TabView {
+
+            VStack {
+                Text("WELCOME HOME")
+                    .font(.title)
+            }
+            .tabItem {
+                Label("Home", systemImage: "house.fill")
+            }
+
+            VStack {
+                Text("MY COURSES")
+                    .font(.title)
+            }
+            .tabItem {
+                Label("Courses", systemImage: "book.fill")
+            }
+
+            VStack {
+                Text("MY PROFILE")
+                    .font(.title)
+            }
+            .tabItem {
+                Label("Profile", systemImage: "person.fill")
+            }
+        }
+    }
+}
