@@ -1,0 +1,32 @@
+import SwiftUI
+struct ContentView:View{
+    @State var name="Bharani"
+    @State var initial=""
+    @State var department=""
+    @State var cgpa=7.60
+    var body:some View{
+        VStack{
+            Text("=================================")
+            Text("STUDENT INFORMATION")
+            Text("==================================")
+            Text("FIRSTNAME:\(name)")
+            Text("SECONDNAME")
+            TextField("SECONDNAME",text:($initial))
+            Text("DEPARTMENT:\(department)")
+            TextField("DEPARTMENT",text:\($department))
+            Text("Year: 4th year")
+            Text("CGPA : \($cgpa)")
+              Text("=================================")
+              Button("SHOW DETAILS"){
+
+              }
+              .frame(width:120,height:40)
+              .background(Color.blue)
+              .foregroundColor(.white)
+              .cornerRadius(20)
+            Text("==================================")
+
+        }
+        .padding()
+    }
+}
