@@ -1,0 +1,66 @@
+import SwiftUI
+
+struct ContentView: View {
+
+    @State var name = ""
+    @State var department = ""
+    @State var selecteddate = Date()
+    @State var showCalendar = false
+
+    var body: some View {
+
+        VStack(spacing: 20) {
+
+            Text("==========================")
+            Text("STUDENT REGISTRATION")
+            Text("==========================")
+
+            Text("STUDENT NAME")
+
+            TextField("ENTER YOUR NAME:", text: $name)
+
+            Text("DEPARTMENT")
+
+            TextField("ENTER YOUR DEPARTMENT:", text: $department)
+
+            Text("DATE OF BIRTH")
+
+            Button("Select Date") {
+                showCalendar = true
+            }
+
+            Text(selecteddate.formatted(date: .long, time: .omitted))
+
+            .sheet(isPresented: $showCalendar) {
+
+                VStack {
+
+                    Text("SELECT YOUR DATE")
+
+                    DatePicker(
+                        "Select Date",
+                        selection: $selecteddate,
+                        displayedComponents: .date
+                    )
+                    .datePickerStyle(.graphical)
+                }
+                .padding()
+            }
+
+            Text("==========================")
+
+            Button("SUBMIT") {
+
+            }
+            .frame(width: 100, height: 35)
+            .background(Color.blue)
+            .foregroundColor(.white)
+            .cornerRadius(20)
+
+            Text("==========================")
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color.lavender)
+        .padding()
+    }
+}
