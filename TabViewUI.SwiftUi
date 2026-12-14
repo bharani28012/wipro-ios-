@@ -1,0 +1,36 @@
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+
+        TabView {
+
+            VStack {
+                Text("WELCOME TO HOME")
+                    .font(.largeTitle)
+            }
+            .tabItem {
+                Label("Home", systemImage: "house")
+            }
+
+            VStack {
+                Text("WELCOME TO MESSAGE")
+                    .font(.largeTitle)
+            }
+            .tabItem {
+                Label("Message", systemImage: "message")
+            }
+
+            VStack {
+                Text("LOGIN PAGE")
+                    .font(.largeTitle)
+
+                TextField("Username", text: .constant(""))
+                    .textFieldStyle(.roundedBorder)
+            }
+            .tabItem {
+                Label("Login", systemImage: "person")
+            }
+        }
+    }
+}
