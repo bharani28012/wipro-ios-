@@ -1,0 +1,23 @@
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        NavigationStack{
+            VStack{
+                Text("=======================")
+            Text("Available foods")
+            Text("=======================")
+            NavigationLink(list){
+                List {
+                Text("Briyani")
+                Text("Puri")
+                Text("Dosa")
+                Text("falooda")
+                Text("icecream")
+                }
+            }
+            }
+        
+        }
+    }
+}
