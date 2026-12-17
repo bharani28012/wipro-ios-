@@ -1,0 +1,47 @@
+import SwiftUI
+
+struct ContentView: View {
+
+    @State var selectedFood = ""
+
+    var body: some View {
+
+        NavigationStack {
+            VStack {
+                Text("=======================")
+                Text("Available Foods")
+                Text("=======================")
+
+                NavigationLink("View Food List") {
+
+                    List {
+                        Button("Briyani") {
+                            selectedFood = "Briyani"
+                        }
+
+                        Button("Puri") {
+                            selectedFood = "Puri"
+                        }
+
+                        Button("Dosa") {
+                            selectedFood = "Dosa"
+                        }
+
+                        Button("Falooda") {
+                            selectedFood = "Falooda"
+                        }
+
+                        Button("Icecream") {
+                            selectedFood = "Icecream"
+                        }
+
+                        if !selectedFood.isEmpty {
+                            Text("You selected \(selectedFood)!")
+                        }
+                    }
+                    .navigationTitle("Food Menu")
+                }
+            }
+        }
+    }
+}
