@@ -1,0 +1,17 @@
+import SwiftUI
+struct ContentView:View{
+    @State var message="Dashboard"
+    var body:some View{
+         NavigationStack{
+            VStack{
+                Text(message)
+                NavigationLink("REFRESH"){
+                     Text("Student Details")
+                    .onAppear{
+                        message="Dashboard refreshed"
+                    }
+                }
+            }
+        }
+    }
+}
