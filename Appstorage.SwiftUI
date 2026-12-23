@@ -1,0 +1,12 @@
+import SwiftUI
+struct ContentView: View {
+    @AppStorage var name = "harshini"
+    var body: some View {
+        VStack {
+            Text("Welcome, \(name)")
+            TextField("Enter your name", text: $name)
+                .textFieldStyle(.roundedBorder)
+        }
+        .padding()
+    }
+}
